@@ -42,7 +42,7 @@ roles table is something which has all the roles. Now this table only needs a un
 
 ```
 CREATE TABLE roles (
-        role TEXT PRIMARY KEY,
+        role TEXT PRIMARY KEY
 );
 ```
 
