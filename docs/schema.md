@@ -7,7 +7,7 @@ So a string and an int
 Note here that, the permission numbers are not unique, but the space name is ofcourse unique.
 
 ```
-CREATE TABLE spaces (
+CREATE TABLE IF NOT EXISTS spaces (
         spaceName TEXT PRIMARY KEY,
         authority INTEGER NOT NULL
 );
@@ -28,7 +28,7 @@ The second column however, stores password which is hashed by argon2. We choose 
 And we store no other info, because it just slows things down.
 
 ```
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
         user_id TEXT PRIMARY KEY,
         password_hash TEXT NOT NULL,
         salt TEXT NOT NULL
@@ -41,7 +41,7 @@ Roles and permissions are the two things we should handle now.
 roles table is something which has all the roles. Now this table only needs a unique string that's it, and has no need of any other data.
 
 ```
-CREATE TABLE roles (
+CREATE TABLE IF NOT EXISTS roles (
         role TEXT PRIMARY KEY
 );
 ```
@@ -55,7 +55,7 @@ The permissions table has, user_id, spaces and role.
 Only the user which has a role in that space is entered in the permissions table.
 
 ```sql
-CREATE TABLE permissions (
+CREATE TABLE IF NOT EXISTS permissions (
     user_id TEXT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
     spaceName TEXT NOT NULL REFERENCES spaces(spaceName) ON DELETE CASCADE,
     role TEXT NOT NULL REFERENCES roles(role) ON DELETE CASCADE,
