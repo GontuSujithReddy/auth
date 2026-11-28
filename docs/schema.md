@@ -4,7 +4,7 @@ It has the space name of course
 and it has the authority level, the more the number the bigger the authority is.
 
 So a string and an int
-Note here that, the authority values are not unique, but the space name is ofcourse unique.
+Note that the authority values are not unique, but each space name must be unique.
 
 ```sql
 CREATE TABLE IF NOT EXISTS spaces (
